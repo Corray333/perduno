@@ -40,7 +40,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
                     android:scheme="https"
-                    android:host="ais-pre-2u3cwumnduxub6mbafvlvr-828334288438.us-west2.run.app" />
+                    android:host="webrtc-1.ai.studio" />
             </intent-filter>
         </activity>
     </application>

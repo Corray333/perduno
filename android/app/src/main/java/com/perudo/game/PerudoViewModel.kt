@@ -47,12 +47,21 @@ class PerudoViewModel(app: Application) : AndroidViewModel(app) {
             prefs.edit().putString("player_token", it).apply()
         }
 
+    private val initialServerUrl: String = run {
+        val saved = prefs.getString("server_url", null)?.trim().orEmpty()
+        if (saved.isBlank() || saved.contains("ais-pre-2u3cwumnduxub6mbafvlvr")) {
+            prefs.edit().putString("server_url", BuildConfig.DEFAULT_SERVER_URL).apply()
+            BuildConfig.DEFAULT_SERVER_URL
+        } else {
+            saved
+        }
+    }
+
     private val _uiState = MutableStateFlow(
         PerudoUiState(
             playerName = prefs.getString("player_name", "") ?: "",
             playerAvatar = prefs.getString("player_avatar", "merchant") ?: "merchant",
-            serverUrl = prefs.getString("server_url", BuildConfig.DEFAULT_SERVER_URL)
-                ?: BuildConfig.DEFAULT_SERVER_URL,
+            serverUrl = initialServerUrl,
             lastRoomCode = prefs.getString("last_room_code", "") ?: "",
         ),
     )
@@ -287,7 +296,8 @@ class PerudoViewModel(app: Application) : AndroidViewModel(app) {
 
     fun buildInviteLink(): String {
         val code = _uiState.value.room?.code ?: return ""
-        val base = _uiState.value.serverUrl.trimEnd('/')
+        val raw = _uiState.value.serverUrl.trim().trimEnd('/')
+        val base = if (raw.startsWith("http://") || raw.startsWith("https://")) raw else "https://$raw"
         return "$base/?room=$code"
     }
 
