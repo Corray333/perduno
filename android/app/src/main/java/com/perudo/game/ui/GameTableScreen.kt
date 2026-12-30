@@ -110,12 +110,13 @@ fun GameTableScreen(
     }
 
     LaunchedEffect(gameState.phase, gameState.showdownEndsAt) {
-        if (gameState.phase != "showdown" || gameState.showdownEndsAt == null) {
+        val endsAt = gameState.showdownEndsAt
+        if (gameState.phase != "showdown" || endsAt == null) {
             countdownSec = 0
             return@LaunchedEffect
         }
         while (true) {
-            val rem = ((gameState.showdownEndsAt - System.currentTimeMillis()) / 1000L)
+            val rem = ((endsAt - System.currentTimeMillis()) / 1000L)
                 .toInt()
                 .coerceAtLeast(0)
             countdownSec = rem
@@ -856,13 +857,14 @@ private fun OpponentSeatCard(
                 }
             }
 
-            if (!seat.lastSpeech.isNullOrBlank() && !seat.eliminated) {
+            val speech = seat.lastSpeech
+            if (!speech.isNullOrBlank() && !seat.eliminated) {
                 Surface(
                     color = Color(0xFFF7EBD4),
                     shape = RoundedCornerShape(8.dp),
                 ) {
                     Text(
-                        text = seat.lastSpeech,
+                        text = speech,
                         color = PerudoColors.GoldDarkText,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.SemiBold,

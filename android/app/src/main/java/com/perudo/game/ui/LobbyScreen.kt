@@ -141,7 +141,8 @@ fun LobbyScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            if (state.error != null) {
+            val errorMessage = state.error
+            if (errorMessage != null) {
                 Surface(
                     color = Color(0xFF2D1515),
                     shape = RoundedCornerShape(12.dp),
@@ -149,7 +150,7 @@ fun LobbyScreen(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
-                        text = state.error,
+                        text = errorMessage,
                         color = Color(0xFFF7C5C2),
                         fontSize = 13.sp,
                         modifier = Modifier.padding(12.dp),

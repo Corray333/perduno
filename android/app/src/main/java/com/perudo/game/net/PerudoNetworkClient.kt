@@ -14,14 +14,11 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import kotlinx.serialization.decodeFromString
-import kotlinx.serialization.encodeToString
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.decodeFromJsonElement
-import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.OkHttpClient
@@ -35,6 +32,7 @@ import org.webrtc.MediaConstraints
 import org.webrtc.MediaStream
 import org.webrtc.PeerConnection
 import org.webrtc.PeerConnectionFactory
+import org.webrtc.RtpReceiver
 import org.webrtc.SdpObserver
 import org.webrtc.SessionDescription
 import java.nio.ByteBuffer
@@ -58,6 +56,7 @@ class PerudoNetworkClient(
     private val playerToken: String,
     private val callbacks: PerudoNetworkCallbacks,
 ) {
+    @OptIn(ExperimentalSerializationApi::class)
     private val json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true
@@ -295,7 +294,7 @@ class PerudoNetworkClient(
     }
 
     private fun sendJson(obj: JsonObject) {
-        ws?.send(json.encodeToString(obj))
+        ws?.send(obj.toString())
     }
 
     fun createRoom(name: String, avatar: String) {
@@ -361,7 +360,7 @@ class PerudoNetworkClient(
         val dc = entry?.channel
         if (dc != null && dc.state() == DataChannel.State.OPEN) {
             try {
-                val payload = json.encodeToString(packet).toByteArray(Charsets.UTF_8)
+                val payload = json.encodeToString(P2PPacket.serializer(), packet).toByteArray(Charsets.UTF_8)
                 val sent = dc.send(DataChannel.Buffer(ByteBuffer.wrap(payload), false))
                 if (sent) return
             } catch (_: Throwable) {
@@ -372,7 +371,7 @@ class PerudoNetworkClient(
             buildJsonObject {
                 put("type", JsonPrimitive("rtc:relay"))
                 put("toId", JsonPrimitive(peerId))
-                put("packet", json.encodeToJsonElement(packet))
+                put("packet", json.encodeToJsonElement(P2PPacket.serializer(), packet))
             },
         )
     }
@@ -416,7 +415,7 @@ class PerudoNetworkClient(
             "room:state", "room:started", "room:returned_lobby" -> {
                 val roomElem = root["room"] ?: return
                 val room = try {
-                    json.decodeFromJsonElement<RoomState>(roomElem)
+                    json.decodeFromJsonElement(RoomState.serializer(), roomElem)
                 } catch (_: Throwable) {
                     return
                 }
@@ -452,7 +451,7 @@ class PerudoNetworkClient(
                 val fromId = root["fromId"]?.jsonPrimitive?.content ?: return
                 val sigElem = root["signal"] ?: return
                 val signal = try {
-                    json.decodeFromJsonElement<RtcSignalPayload>(sigElem)
+                    json.decodeFromJsonElement(RtcSignalPayload.serializer(), sigElem)
                 } catch (_: Throwable) {
                     return
                 }
@@ -463,7 +462,7 @@ class PerudoNetworkClient(
                 val fromId = root["fromId"]?.jsonPrimitive?.content ?: return
                 val pktElem = root["packet"] ?: return
                 val packet = try {
-                    json.decodeFromJsonElement<P2PPacket>(pktElem)
+                    json.decodeFromJsonElement(P2PPacket.serializer(), pktElem)
                 } catch (_: Throwable) {
                     return
                 }
@@ -555,6 +554,7 @@ class PerudoNetworkClient(
                 }
 
                 override fun onRenegotiationNeeded() = Unit
+                override fun onAddTrack(receiver: RtpReceiver?, mediaStreams: Array<out MediaStream>?) = Unit
             },
         ) ?: return null
 
@@ -604,7 +604,7 @@ class PerudoNetworkClient(
                         val bytes = ByteArray(data.remaining())
                         data.get(bytes)
                         val text = String(bytes, Charsets.UTF_8)
-                        val packet = json.decodeFromString<P2PPacket>(text)
+                        val packet = json.decodeFromString(P2PPacket.serializer(), text)
                         handleIncomingPacket(entry.peerId, packet, viaRelay = false)
                     } catch (_: Throwable) {
                     }
@@ -734,7 +734,7 @@ class PerudoNetworkClient(
             buildJsonObject {
                 put("type", JsonPrimitive("rtc:signal"))
                 put("toId", JsonPrimitive(toId))
-                put("signal", json.encodeToJsonElement(signal))
+                put("signal", json.encodeToJsonElement(RtcSignalPayload.serializer(), signal))
             },
         )
     }
