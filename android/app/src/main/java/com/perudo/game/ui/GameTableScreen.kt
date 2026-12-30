@@ -19,10 +19,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Share
@@ -208,7 +208,7 @@ fun GameTableScreen(
                         Icon(Icons.Default.Share, contentDescription = "Пригласить", tint = PerudoColors.GoldBright)
                     }
                     IconButton(onClick = onOpenRules) {
-                        Icon(Icons.Default.MenuBook, contentDescription = "Правила", tint = PerudoColors.TextSecondary)
+                        Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = "Правила", tint = PerudoColors.TextSecondary)
                     }
                     IconButton(onClick = onToggleMute) {
                         Icon(

@@ -64,7 +64,7 @@ class PerudoViewModel(app: Application) : AndroidViewModel(app) {
     private var prevPhase: String? = null
     private var prevBidCount = 0
 
-    private val networkClient = PerudoNetworkClient(
+    private val networkClient: PerudoNetworkClient = PerudoNetworkClient(
         context = app.applicationContext,
         scope = viewModelScope,
         playerToken = playerToken,

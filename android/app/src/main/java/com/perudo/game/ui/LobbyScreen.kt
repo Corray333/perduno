@@ -21,10 +21,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
@@ -109,7 +109,7 @@ fun LobbyScreen(
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onOpenRules) {
-                    Icon(Icons.Default.MenuBook, contentDescription = "Правила", tint = PerudoColors.TextSecondary)
+                    Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = "Правила", tint = PerudoColors.TextSecondary)
                 }
                 IconButton(onClick = onToggleMute) {
                     Icon(
