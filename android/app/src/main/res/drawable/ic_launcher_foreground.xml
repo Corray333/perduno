@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Ivory Perudo Die with Golden Inca Sun (Paco) -->
+    <path
+        android:fillColor="#F5EAD6"
+        android:strokeColor="#C98D2A"
+        android:strokeWidth="2.2"
+        android:pathData="M34,26 L74,26 Q82,26 82,34 L82,74 Q82,82 74,82 L34,82 Q26,82 26,74 L26,34 Q26,26 34,26 Z" />
+    <!-- Sun rays -->
+    <path android:fillColor="#B8342A" android:pathData="M54,32 L57,41 L51,41 Z" />
+    <path android:fillColor="#B8342A" android:pathData="M54,76 L57,67 L51,67 Z" />
+    <path android:fillColor="#B8342A" android:pathData="M32,54 L41,51 L41,57 Z" />
+    <path android:fillColor="#B8342A" android:pathData="M76,54 L67,51 L67,57 Z" />
+    <path android:fillColor="#B8342A" android:pathData="M38.5,38.5 L46.5,42.5 L42.5,46.5 Z" />
+    <path android:fillColor="#B8342A" android:pathData="M69.5,69.5 L61.5,65.5 L65.5,61.5 Z" />
+    <path android:fillColor="#B8342A" android:pathData="M69.5,38.5 L65.5,46.5 L61.5,42.5 Z" />
+    <path android:fillColor="#B8342A" android:pathData="M38.5,69.5 L42.5,61.5 L46.5,65.5 Z" />
+    <!-- Inner golden disc -->
+    <path
+        android:fillColor="#D4952A"
+        android:pathData="M54,42 A12,12 0 1,1 53.99,42 Z" />
+    <path
+        android:fillColor="#B8342A"
+        android:pathData="M54,46 A8,8 0 1,1 53.99,46 Z" />
+    <path
+        android:fillColor="#FBF0D9"
+        android:pathData="M54,50.5 A3.5,3.5 0 1,1 53.99,50.5 Z" />
+</vector>

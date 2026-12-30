@@ -1,0 +1,8 @@
+{
+  "name": "Перудо — Мультиплеерная игра в кости по WebRTC",
+  "description": "Классическая настольная игра Перудо для компании до 4 игроков с подключением по ссылке через WebRTC и ботами на свободных местах.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
