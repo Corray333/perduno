@@ -16,6 +16,8 @@ data class BotDecision(
 )
 
 object PerudoBot {
+    private data class Candidate(val qty: Int, val face: Int, val weight: Double)
+
     private val dudoQuips = listOf(
         "Да ну, не верю!",
         "Точно блефуешь!",
@@ -108,8 +110,6 @@ object PerudoBot {
         if (callDudo) {
             return BotDecision(kind = "dudo", speech = dudoQuips.random(rng))
         }
-
-        data class Candidate(val qty: Int, val face: Int, val weight: Double)
 
         val candidates = mutableListOf<Candidate>()
         for (face in PerudoRules.ALL_FACES) {
